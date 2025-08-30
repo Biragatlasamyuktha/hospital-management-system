@@ -1,0 +1,13 @@
+/* Component specific styles */
+.table th {
+  font-weight: 600;
+  border-top: none;
+}
+
+.btn-group .btn {
+  margin-right: 2px;
+}
+
+.btn-group .btn:last-child {
+  margin-right: 0;
+}

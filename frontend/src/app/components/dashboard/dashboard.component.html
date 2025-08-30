@@ -1,0 +1,158 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="fas fa-tachometer-alt me-3"></i>Dashboard</h1>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-primary shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                Total Patients
+              </div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800">{{ totalPatients }}</div>
+            </div>
+            <div class="col-auto">
+              <i class="fas fa-user-injured fa-2x text-gray-300"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-success shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                Today's Appointments
+              </div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800">{{ todaysAppointments }}</div>
+            </div>
+            <div class="col-auto">
+              <i class="fas fa-calendar-day fa-2x text-gray-300"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-info shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                Total Appointments
+              </div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800">{{ totalAppointments }}</div>
+            </div>
+            <div class="col-auto">
+              <i class="fas fa-calendar-check fa-2x text-gray-300"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+      <div class="card border-left-warning shadow h-100 py-2">
+        <div class="card-body">
+          <div class="row no-gutters align-items-center">
+            <div class="col mr-2">
+              <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                Doctors
+              </div>
+              <div class="h5 mb-0 font-weight-bold text-gray-800">{{ totalDoctors }}</div>
+            </div>
+            <div class="col-auto">
+              <i class="fas fa-user-md fa-2x text-gray-300"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Row -->
+  <div class="row">
+    <!-- Recent Patients -->
+    <div class="col-lg-6 mb-4">
+      <div class="card shadow mb-4">
+        <div class="card-header py-3">
+          <h6 class="m-0 font-weight-bold text-primary">
+            <i class="fas fa-users me-2"></i>Recent Patients
+          </h6>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive" *ngIf="recentPatients.length > 0">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Gender</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let patient of recentPatients">
+                  <td>{{ patient.firstName }} {{ patient.lastName }}</td>
+                  <td>{{ patient.phone || 'N/A' }}</td>
+                  <td>{{ patient.gender }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-muted text-center" *ngIf="recentPatients.length === 0">
+            No patients found.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Appointments -->
+    <div class="col-lg-6 mb-4">
+      <div class="card shadow mb-4">
+        <div class="card-header py-3">
+          <h6 class="m-0 font-weight-bold text-primary">
+            <i class="fas fa-calendar-alt me-2"></i>Upcoming Appointments
+          </h6>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive" *ngIf="upcomingAppointments.length > 0">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let appointment of upcomingAppointments">
+                  <td>{{ appointment.patient.firstName }} {{ appointment.patient.lastName }}</td>
+                  <td>Dr. {{ appointment.doctor.firstName }} {{ appointment.doctor.lastName }}</td>
+                  <td>{{ appointment.appointmentDate | date:'short' }}</td>
+                  <td>
+                    <span class="badge" 
+                          [class]="'bg-' + getStatusClass(appointment.status)">
+                      {{ appointment.status }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-muted text-center" *ngIf="upcomingAppointments.length === 0">
+            No upcoming appointments.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

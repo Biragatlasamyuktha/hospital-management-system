@@ -1,0 +1,101 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="fas fa-user-injured me-3"></i>Patients</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+      <button type="button" class="btn btn-primary" (click)="addNewPatient()">
+        <i class="fas fa-plus me-2"></i>Add New Patient
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text"><i class="fas fa-search"></i></span>
+        <input type="text" 
+               class="form-control" 
+               placeholder="Search patients by name or phone..." 
+               [(ngModel)]="searchTerm"
+               (keyup)="searchPatients()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div class="text-center" *ngIf="loading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Patients Table -->
+  <div class="card shadow" *ngIf="!loading">
+    <div class="card-header py-3">
+      <h6 class="m-0 font-weight-bold text-primary">Patients List ({{ filteredPatients.length }})</h6>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>Name</th>
+              <th>Date of Birth</th>
+              <th>Gender</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Blood Group</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let patient of filteredPatients" class="align-middle">
+              <td>
+                <strong>{{ patient.firstName }} {{ patient.lastName }}</strong>
+              </td>
+              <td>{{ patient.dateOfBirth | date:'shortDate' }}</td>
+              <td>
+                <span class="badge" 
+                      [class]="patient.gender === 'MALE' ? 'bg-primary' : 
+                               patient.gender === 'FEMALE' ? 'bg-success' : 'bg-secondary'">
+                  {{ patient.gender }}
+                </span>
+              </td>
+              <td>{{ patient.phone || 'N/A' }}</td>
+              <td>{{ patient.email || 'N/A' }}</td>
+              <td>{{ patient.bloodGroup || 'N/A' }}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button type="button" 
+                          class="btn btn-sm btn-outline-primary" 
+                          (click)="editPatient(patient.id!)"
+                          title="Edit">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button type="button" 
+                          class="btn btn-sm btn-outline-danger" 
+                          (click)="deletePatient(patient.id!)"
+                          title="Delete">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <!-- No patients message -->
+        <div class="text-center py-4" *ngIf="filteredPatients.length === 0">
+          <i class="fas fa-user-injured fa-3x text-muted mb-3"></i>
+          <h5 class="text-muted">No patients found</h5>
+          <p class="text-muted">
+            <span *ngIf="searchTerm">Try adjusting your search criteria or </span>
+            <button type="button" class="btn btn-primary btn-sm" (click)="addNewPatient()">
+              add a new patient
+            </button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

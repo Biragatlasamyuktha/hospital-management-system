@@ -1,0 +1,19 @@
+.form-label {
+  font-weight: 600;
+}
+
+.is-invalid {
+  border-color: #dc3545;
+}
+
+.invalid-feedback {
+  display: block;
+}
+
+.text-primary {
+  color: #007bff !important;
+}
+
+.gap-2 {
+  gap: 0.5rem !important;
+}
