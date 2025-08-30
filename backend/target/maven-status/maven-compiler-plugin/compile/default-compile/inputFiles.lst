@@ -2,17 +2,14 @@ D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\con
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\controller\PatientController.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\entity\BillItem.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\service\MedicalServiceService.java
-D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\config\SecurityConfig.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\repository\MedicalServiceRepository.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\controller\PaymentController.java
-D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\service\NotificationConsumerService.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\service\UserService.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\repository\UserRepository.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\repository\BillItemRepository.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\entity\Appointment.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\controller\AppointmentController.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\service\BillService.java
-D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\config\KafkaConfig.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\service\EmailService.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\service\PatientService.java
 D:\my-projects\hospital-management-system\backend\src\main\java\com\hospital\entity\Payment.java

@@ -8,7 +8,6 @@ com\hospital\service\BillItemService.class
 com\hospital\repository\AppointmentRepository.class
 com\hospital\repository\PaymentRepository.class
 com\hospital\entity\Appointment.class
-com\hospital\config\KafkaConfig.class
 com\hospital\HospitalManagementSystemApplication.class
 com\hospital\service\UserService.class
 com\hospital\entity\MedicalService.class
@@ -43,7 +42,6 @@ com\hospital\controller\BillController.class
 com\hospital\controller\AppointmentController.class
 com\hospital\entity\Patient$Gender.class
 com\hospital\controller\PaymentController.class
-com\hospital\service\NotificationConsumerService.class
 com\hospital\service\MedicalServiceService$1.class
 com\hospital\entity\Payment$PaymentStatus.class
 com\hospital\dto\NotificationEvent$NotificationType.class
